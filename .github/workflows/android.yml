@@ -23,7 +23,7 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x live_streaming/gradlew
     - name: Build with Gradle
-      run: cd live_streaming &&./gradlew assemble- uses: actions/upload-artifact@v4
+        run: cd live_streaming &&./gradlew assemble- uses: actions/upload-artifact@v4
   - uses: actions/upload-artifact@v4
   with:
   path: live_streaming/app/build/outputs/apk/debug/*.apk
