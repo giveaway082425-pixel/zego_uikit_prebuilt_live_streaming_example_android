@@ -1,31 +1,25 @@
 name: Android CI
-
 on:
   push:
-    branches: ["master"]
+    branches: [master]
   pull_request:
-    branches: ["master"]
-
+    branches: [master]
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: 'temurin'
+          distribution: temurin
           cache: gradle
-
-      - name: Grant execute permission for gradlew
+      - name: Grant permission for gradlew
         run: chmod +x live_streaming/gradlew
-
       - name: Build with Gradle
-        run: cd live_streaming && ./gradlew assembleRelease --stacktrace
-
+        run: cd live_streaming && ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          path: live_streaming/app/build/outputs/apk/release/app-release.apk
+          name: app-debug
+          path: live_streaming/app/build/outputs/apk/debug/app-debug.apk
